@@ -1,0 +1,203 @@
+/**
+ * WP Shop Event - Public Styles
+ * Replicating the React Mockup Design (Tailwind-ish look)
+ */
+
+/* --- 容器與重置 --- */
+.se-app-container {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f3f4f6; /* bg-gray-100 */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.se-app-container * {
+    box-sizing: border-box;
+}
+
+/* 模擬手機視窗 (在桌機版限制寬度) */
+.se-mobile-view {
+    width: 100%;
+    max-width: 390px; /* iPhone width */
+    background-color: #ffffff;
+    min-height: 100vh;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    overflow-x: hidden;
+    position: relative;
+    padding-bottom: 80px; /* 預留底部空間 */
+}
+
+@media (max-width: 768px) {
+    .se-mobile-view {
+        max-width: 100%;
+        box-shadow: none;
+    }
+}
+
+/* --- 通用工具類 (Utility-like) --- */
+.se-flex { display: flex; }
+.se-items-center { align-items: center; }
+.se-justify-between { justify-content: space-between; }
+.se-flex-col { flex-direction: column; }
+.se-gap-2 { gap: 0.5rem; }
+.se-gap-3 { gap: 0.75rem; }
+.se-p-4 { padding: 1rem; }
+.se-mb-3 { margin-bottom: 0.75rem; }
+.se-mb-6 { margin-bottom: 1.5rem; }
+.se-text-center { text-align: center; }
+.se-font-bold { font-weight: 700; }
+.se-text-sm { font-size: 0.875rem; }
+.se-text-xs { font-size: 0.75rem; }
+.se-text-red { color: #dc2626; }
+.se-bg-white { background-color: #fff; }
+
+/* --- 隱藏捲軸但可捲動 --- */
+.se-hide-scrollbar {
+    overflow-x: auto;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+}
+.se-hide-scrollbar::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+/* --- Header --- */
+.se-sticky-header {
+    position: sticky;
+    top: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(5px);
+    z-index: 50;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+}
+
+/* --- 產品卡片 (Product Card) --- */
+.se-product-card {
+    flex-shrink: 0;
+    width: 11rem; /* w-44 */
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.se-product-card.se-size-small {
+    width: 100%;
+}
+
+.se-card-img-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 100%; /* 1:1 Aspect Ratio */
+}
+
+.se-card-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.se-card-tags {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.se-tag {
+    padding: 0.125rem 0.5rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #fff;
+}
+.se-tag.se-tag-gift { background-color: rgba(239, 68, 68, 0.9); } /* Red */
+.se-tag.se-tag-discount { background-color: rgba(250, 204, 21, 0.9); color: #1f2937; } /* Yellow */
+
+/* --- 倒數計時器 --- */
+.se-countdown {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    padding: 0.25rem;
+    text-align: center;
+    font-size: 0.75rem;
+    font-family: monospace;
+}
+
+/* --- 進度條 (Mini Scroll Indicator) --- */
+.se-progress-container {
+    height: 0.25rem;
+    background: #d1d5db;
+    border-radius: 9999px;
+    margin: 0.5rem 1rem;
+    position: relative;
+    overflow: hidden;
+}
+.se-progress-bar {
+    position: absolute;
+    height: 100%;
+    width: 2.5rem;
+    background: #ec4899; /* pink-500 */
+    border-radius: 9999px;
+    top: 0;
+    left: 0;
+    transition: left 0.1s ease-out;
+}
+
+/* --- 頁面切換 (Router Views) --- */
+.se-page-view {
+    display: none;
+    animation: seFadeIn 0.3s ease-out;
+}
+.se-page-view.active {
+    display: block;
+}
+
+@keyframes seFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* --- 彈出廣告 (Popup) --- */
+.se-popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+.se-popup-content {
+    background: #fff;
+    border-radius: 1rem;
+    max-width: 24rem;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    animation: seSlideUp 0.4s ease-out;
+}
+@keyframes seSlideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}

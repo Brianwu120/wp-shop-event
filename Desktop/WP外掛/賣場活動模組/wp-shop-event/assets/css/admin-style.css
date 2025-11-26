@@ -1,0 +1,262 @@
+/* --- 佈局容器 --- */
+.se-wrap { margin: 25px 40px 0 20px; max-width: 100%; }
+.se-wrap::after { content: ""; display: table; clear: both; }
+
+/* --- 表單容器修正 --- */
+.se-custom-form-container {
+    background: #fff;
+    padding: 30px 40px !important;
+    max-width: 100%;
+    margin-top: 20px;
+    box-sizing: border-box;
+    border: 1px solid #c3c4c7;
+}
+
+/* 標題樣式 */
+.se-section-header h2, 
+.se-postbox .hndle span {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+/* 表單排版 */
+.se-form-group {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.se-label { font-weight: 600; font-size: 14px; color: #1d2327; margin: 0; }
+.se-input-full { width: 100%; max-width: 600px; padding: 6px 10px; border: 1px solid #8c8f94; border-radius: 4px; font-size: 14px; line-height: 1.5; }
+
+.se-date-time-row { display: flex; align-items: center; gap: 10px; }
+.se-input-date { width: 160px !important; padding: 6px 10px !important; }
+.se-input-time { width: 120px !important; padding: 6px 10px !important; }
+
+/* 按鈕區 */
+.se-form-actions {
+    margin-top: 40px;
+    padding-left: 0 !important;
+    display: flex;
+    justify-content: flex-start !important;
+    gap: 15px;
+    align-items: center;
+}
+
+/* 視圖導航 (返回連結) */
+.se-view-nav { margin: 20px 0; }
+
+/* --- 儀表板 (Dashboard) --- */
+.se-tab-content { display: none !important; }
+.se-tab-content.active { display: block !important; }
+
+#se-admin-app .se-dashboard-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 20px !important;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.se-postbox {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    height: 100%;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.se-postbox .hndle {
+    border-bottom: 1px solid #f0f0f1;
+    padding: 15px;
+    margin: 0;
+}
+
+.se-postbox .inside {
+    padding: 15px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- 列表頁樣式 --- */
+.se-list-table-container { margin-top: 20px; background: #fff; border: 1px solid #c3c4c7; padding: 0; }
+.se-list-table-container table { border: 0; box-shadow: none; }
+.se-list-table-container th { font-weight: 600; background: #f6f7f7; border-bottom: 1px solid #c3c4c7; padding: 15px 10px; }
+.se-list-table-container td { padding: 15px 10px; vertical-align: middle; }
+
+/* --- 類別管理表單 --- */
+.se-edit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+@media (max-width: 782px) {
+    .se-edit-grid { grid-template-columns: 1fr; }
+    #se-admin-app .se-dashboard-grid { grid-template-columns: 1fr !important; }
+    .se-form-group { grid-template-columns: 1fr; gap: 5px; }
+}
+
+/* --- 拖曳卡片與列表樣式 (Categories/Rankings/Campaigns) --- */
+#se-associated-list { margin: 0; padding: 0; list-style: none !important; }
+
+.se-drop-zone {
+    background: #f9f9f9;
+    border: 1px dashed #c3c4c7;
+    padding: 15px;
+    min-height: 200px;
+    border-radius: 4px;
+}
+
+/* 統一卡片樣式 */
+#se-associated-list .se-assoc-item,
+.se-ranking-dropzone .se-assoc-item,
+.se-hot-dropzone .se-assoc-item {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    margin-bottom: 8px;
+    padding: 12px 15px;
+    border-radius: 3px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    cursor: default;
+    box-sizing: border-box;
+}
+
+#se-associated-list .se-assoc-item::before,
+.se-ranking-dropzone .se-assoc-item::before,
+.se-hot-dropzone .se-assoc-item::before {
+    content: none !important;
+    display: none !important;
+}
+
+.se-drag-handle-icon {
+    color: #a0a5ab;
+    cursor: grab;
+    margin-right: 12px;
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.se-drag-handle-icon:active { cursor: grabbing; }
+
+.se-assoc-name { flex-grow: 1; font-weight: 500; color: #3c434a; font-size: 14px; }
+.se-link-remove { color: #2271b1; text-decoration: none; font-size: 13px; white-space: nowrap; }
+.se-link-remove:hover { color: #d63638; }
+
+/* --- 裝置庫列表 --- */
+.se-postbox .inside.se-inside-top { padding: 0 !important; display: flex; flex-direction: column; gap: 0; }
+#se-picker-search { margin: 15px; width: calc(100% - 30px) !important; box-sizing: border-box; }
+.se-picker-list-scroll { max-height: 400px; overflow-y: auto; border-top: 1px solid #f0f0f1; margin: 0; padding: 0; list-style: none; }
+
+#se-picker-list .se-picker-item-row,
+.se-picker-list-target .se-picker-item-row {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 15px;
+    border-bottom: 1px solid #f0f0f1;
+    background: #fff;
+    box-sizing: border-box;
+}
+#se-picker-list .se-picker-item-row:last-child { border-bottom: none; }
+#se-picker-list .se-picker-item-row:hover { background-color: #f6f7f7; }
+
+.se-picker-name { font-size: 14px; color: #3c434a; font-weight: 400; }
+.se-btn-add-device {
+    border: 1px solid #2271b1 !important; color: #2271b1 !important; background: #fff !important;
+    border-radius: 3px !important; padding: 2px 8px !important; font-size: 12px !important;
+    line-height: 1.5 !important; min-height: auto !important; cursor: pointer; text-decoration: none;
+}
+.se-btn-add-device:hover { background: #f0f6fc !important; }
+.se-status-added { color: #8c8f94; font-size: 13px; }
+
+/* =========================================
+   [New] 排行榜專用樣式 (Rankings)
+   ========================================= */
+
+/* 卡片容器 */
+.se-ranking-card {
+    border: 1px solid #c3c4c7;
+    background: #fff;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.04);
+}
+
+/* 卡片標題列 */
+.se-rank-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    border-bottom: 1px solid #f0f0f1;
+    background: #fff;
+}
+
+.se-rank-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1d2327;
+    display: flex;
+    align-items: center;
+}
+
+.se-rank-icon {
+    margin-right: 10px;
+    font-size: 18px;
+}
+
+/* 預覽表格 */
+.se-rank-preview-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: fixed; /* 固定佈局 */
+}
+
+.se-rank-preview-table th {
+    background: #f9f9f9; /* 淺灰表頭 */
+    font-weight: 600;
+    color: #1d2327;
+    text-align: left;
+    padding: 12px 20px;
+    border-bottom: 1px solid #dcdcde;
+    font-size: 13px;
+}
+
+.se-rank-preview-table td {
+    padding: 12px 20px;
+    color: #3c434a;
+    font-size: 14px;
+    border-bottom: 1px solid #f0f0f1;
+    vertical-align: middle;
+}
+
+/* 條紋背景 */
+.se-rank-preview-table tr:nth-child(odd) {
+    background-color: #fcfcfc;
+}
+
+.se-rank-preview-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* 名次欄位對齊 */
+.se-rank-preview-table th:first-child,
+.se-rank-preview-table td:first-child {
+    text-align: left; /* 靠左對齊，如截圖 */
+    width: 80px;
+}
